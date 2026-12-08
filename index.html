@@ -1,13 +1,31 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="emerald">
+<html lang="ja" data-theme="emerald" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ゆめのプロフィールサイト</title>
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+  </style>
 </head>
-<body class="bg-base-200 min-h-screen flex flex-col justify-between">
+<body class="bg-base-200 min-h-screen flex flex-col justify-between transition-colors duration-500">
 
   <header class="navbar bg-base-100 shadow-md sticky top-0 z-50 px-4">
     <div class="flex-1">
@@ -28,8 +46,8 @@
     <section id="about" class="hero bg-base-100 rounded-2xl shadow-xl p-6 md:p-8 border border-base-300">
       <div class="hero-content text-center flex-col">
         <div class="avatar placeholder mb-2">
-          <div class="bg-primary text-primary-content rounded-full w-24 h-24 flex items-center justify-center text-4xl font-bold shadow-md">
-            <span>ゆ</span>
+          <div id="avatar-circle" class="bg-primary text-primary-content rounded-full w-24 h-24 flex items-center justify-center text-4xl font-bold shadow-md transition-all">
+            <span id="avatar-icon">ゆ</span>
           </div>
         </div>
         
@@ -41,44 +59,79 @@
           💬 運動してご飯を食べてしっかり寝ることが好きです。
         </p>
 
-        <button id="more-btn" class="btn btn-primary btn-sm mt-4" type="button">
-          もっと見る
-        </button>
+        <div class="mt-4">
+          <button id="more-btn" class="btn btn-primary btn-sm" type="button">
+            もっと見る
+          </button>
+        </div>
 
-        <p id="my-boom" class="hidden mt-4 p-4 bg-base-200 rounded-xl text-sm md:text-base text-base-content/80 max-w-md">
-          ♨️ マイブーム（温泉）：休日にゆっくり温泉に浸かって、運動や日々の疲れを癒やすのが最近のマイブームです。
+        <p id="my-boom" class="hidden mt-4 p-4 bg-base-200 rounded-xl text-sm md:text-base text-base-content/80 max-w-md leading-relaxed">
+          🚶 マイブーム（散歩）：天気の良い日に好きな音楽を聴きながら、近所や公園をのんびり犬と散歩してリフレッシュするのがマイブームです。
         </p>
       </div>
     </section>
 
     <section id="likes">
-      <h2 class="text-2xl font-bold text-center mb-6">❤️ 好きなもの</h2>
-      <div class="grid grid-cols-3 gap-3 md:gap-6">
+      <h2 class="text-2xl font-bold text-center mb-4">❤️ 好きなもの</h2>
+      <div class="flex flex-wrap justify-center gap-2 mb-6">
+        <span class="badge badge-accent badge-md">Sports</span>
+        <span class="badge badge-primary badge-md">Outdoor</span>
+        <span class="badge badge-secondary badge-md">Food</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
         
-        <div class="card bg-base-100 shadow-lg border border-base-300 hover:shadow-xl transition-shadow">
-          <div class="card-body items-center text-center p-3 md:p-6">
-            <div class="text-3xl md:text-5xl mb-1">⚽</div>
-            <h3 class="card-title text-sm md:text-xl font-bold">サッカー</h3>
-            <span class="badge badge-accent badge-xs md:badge-md my-1">Sports</span>
-            <p class="text-xs md:text-sm text-base-content/70">体を動かすのも、試合を観るのも大好き！</p>
+
+        <div class="flip-card perspective-1000 cursor-pointer h-56 select-none" role="button" tabindex="0" aria-label="Sportsのカード">
+          <div class="flip-card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+            <div class="flip-card-front absolute inset-0 w-full h-full backface-hidden card bg-base-100 shadow-lg border border-base-300 rounded-2xl flex flex-col items-center justify-center p-6 text-center hover:shadow-xl transition-shadow">
+              <span class="badge badge-accent badge-lg font-bold text-lg py-4 px-5 shadow-sm">Sports</span>
+              <p class="text-sm font-medium text-base-content/70 mt-4">
+                タップして開く 👆
+              </p>
+            </div>
+            <div class="flip-card-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 card bg-base-100 shadow-lg border border-base-300 rounded-2xl flex flex-col items-center justify-center p-4 md:p-6 text-center hover:shadow-xl transition-shadow">
+              <div class="text-4xl md:text-5xl mb-1">⚽</div>
+              <h3 class="card-title text-base md:text-xl font-bold">サッカー</h3>
+              <span class="badge badge-accent badge-xs md:badge-sm my-1">Sports</span>
+              <p class="text-xs md:text-sm text-base-content/70">体を動かすのも、試合を観るのも大好き！</p>
+              <span class="text-[11px] text-base-content/50 mt-2">もう一度タップで閉じる 🔄</span>
+            </div>
           </div>
         </div>
 
-        <div class="card bg-base-100 shadow-lg border border-base-300 hover:shadow-xl transition-shadow">
-          <div class="card-body items-center text-center p-3 md:p-6">
-            <div class="text-3xl md:text-5xl mb-1">✈️</div>
-            <h3 class="card-title text-sm md:text-xl font-bold">旅行</h3>
-            <span class="badge badge-primary badge-xs md:badge-md my-1">Outdoor</span>
-            <p class="text-xs md:text-sm text-base-content/70">新しい景色や美味しい名物に出会う旅が好きです！</p>
+        <div class="flip-card perspective-1000 cursor-pointer h-56 select-none" role="button" tabindex="0" aria-label="Outdoorのカード">
+          <div class="flip-card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+            <div class="flip-card-front absolute inset-0 w-full h-full backface-hidden card bg-base-100 shadow-lg border border-base-300 rounded-2xl flex flex-col items-center justify-center p-6 text-center hover:shadow-xl transition-shadow">
+              <span class="badge badge-primary badge-lg font-bold text-lg py-4 px-5 shadow-sm">Outdoor</span>
+              <p class="text-sm font-medium text-base-content/70 mt-4">
+                タップして開く 👆
+              </p>
+            </div>
+            <div class="flip-card-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 card bg-base-100 shadow-lg border border-base-300 rounded-2xl flex flex-col items-center justify-center p-4 md:p-6 text-center hover:shadow-xl transition-shadow">
+              <div class="text-4xl md:text-5xl mb-1">✈️</div>
+              <h3 class="card-title text-base md:text-xl font-bold">旅行</h3>
+              <span class="badge badge-primary badge-xs md:badge-sm my-1">Outdoor</span>
+              <p class="text-xs md:text-sm text-base-content/70">新しい景色や美味しい名物に出会う旅が好きです！</p>
+              <span class="text-[11px] text-base-content/50 mt-2">もう一度タップで閉じる 🔄</span>
+            </div>
           </div>
         </div>
 
-        <div class="card bg-base-100 shadow-lg border border-base-300 hover:shadow-xl transition-shadow">
-          <div class="card-body items-center text-center p-3 md:p-6">
-            <div class="text-3xl md:text-5xl mb-1">🍗</div>
-            <h3 class="card-title text-sm md:text-xl font-bold">からあげ</h3>
-            <span class="badge badge-secondary badge-xs md:badge-md my-1">Food</span>
-            <p class="text-xs md:text-sm text-base-content/70">サクサクでジューシーなからあげが大好物！</p>
+        <div class="flip-card perspective-1000 cursor-pointer h-56 select-none" role="button" tabindex="0" aria-label="Foodのカード">
+          <div class="flip-card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+            <div class="flip-card-front absolute inset-0 w-full h-full backface-hidden card bg-base-100 shadow-lg border border-base-300 rounded-2xl flex flex-col items-center justify-center p-6 text-center hover:shadow-xl transition-shadow">
+              <span class="badge badge-secondary badge-lg font-bold text-lg py-4 px-5 shadow-sm">Food</span>
+              <p class="text-sm font-medium text-base-content/70 mt-4">
+                タップして開く 👆
+              </p>
+            </div>
+            <div class="flip-card-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 card bg-base-100 shadow-lg border border-base-300 rounded-2xl flex flex-col items-center justify-center p-4 md:p-6 text-center hover:shadow-xl transition-shadow">
+              <div class="text-4xl md:text-5xl mb-1">🍗</div>
+              <h3 class="card-title text-base md:text-xl font-bold">からあげ</h3>
+              <span class="badge badge-secondary badge-xs md:badge-sm my-1">Food</span>
+              <p class="text-xs md:text-sm text-base-content/70">サクサクでジューシーなからあげが大好物！</p>
+              <span class="text-[11px] text-base-content/50 mt-2">もう一度タップで閉じる 🔄</span>
+            </div>
           </div>
         </div>
 
@@ -89,13 +142,18 @@
       <h2 class="text-2xl font-bold text-center mb-6">💪 最近学んでいること</h2>
       <div class="card bg-base-100 shadow-lg border border-base-300">
         <div class="card-body items-center text-center p-6 md:p-8">
-          <span class="badge badge-outline badge-lg mb-2">筋トレ</span>
-          <p class="text-xl font-bold italic text-primary my-2">
+          <span id="learning-badge" class="badge badge-outline badge-lg mb-2">筋トレ</span>
+          <p id="learning-quote" class="text-xl font-bold italic text-primary my-2 transition-all">
             「筋トレはきつくなってきてからが始まり」
           </p>
-          <p class="text-sm text-base-content/70">
-            限界を感じてからの最後の踏ん張りが成長につながると信じて、日々トレーニングを頑張っています！
+          <p id="learning-desc" class="text-sm text-base-content/70 max-w-md transition-all">
+            限界を感じてからの最後の踏ん張りが成長につながると信じて、日々ストイックにトレーニングを頑張っています！
           </p>
+          <div class="card-actions justify-center mt-6 pt-2">
+            <button id="mode-toggle-btn" class="btn btn-outline btn-primary btn-sm" type="button">
+              ♨️ 実は…温泉モードに切り替える
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -128,13 +186,71 @@
   </footer>
 
   <script>
+    // 「好きなもの」カードのタップ・クリック裏返し処理
+    const flipCards = document.querySelectorAll('.flip-card');
+    flipCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const inner = card.querySelector('.flip-card-inner');
+        if (inner) {
+          inner.classList.toggle('is-flipped');
+        }
+      });
+
+      // キーボード（Enterキーやスペースキー）でも操作できるようにする
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const inner = card.querySelector('.flip-card-inner');
+          if (inner) {
+            inner.classList.toggle('is-flipped');
+          }
+        }
+      });
+    });
+
     const moreBtn = document.getElementById('more-btn'); // 「もっと見る」ボタンの要素を取得する
-    const myBoom = document.getElementById('my-boom'); // マイブーム（温泉）の段落を取得する
+    const myBoom = document.getElementById('my-boom'); // マイブーム（散歩）の段落を取得する
 
     moreBtn.addEventListener('click', () => { // ボタンがクリックされたときの処理を登録する
       myBoom.classList.toggle('hidden'); // hiddenクラスを切り替えて表示・非表示を変える
       moreBtn.textContent = myBoom.classList.contains('hidden') ? 'もっと見る' : '閉じる'; // 状態に合わせてボタンの文字を変える
     }); // クリックイベントの処理を終了する
+
+    // 「筋トレモード ⇄ 温泉モード」切り替え処理（プレゼン演出用）
+    const modeToggleBtn = document.getElementById('mode-toggle-btn'); // モード切り替えボタンを取得する
+    const learningBadge = document.getElementById('learning-badge'); // 学んでいることのバッジを取得する
+    const learningQuote = document.getElementById('learning-quote'); // 学んでいることの名言を取得する
+    const learningDesc = document.getElementById('learning-desc'); // 学んでいることの説明文を取得する
+    const avatarIcon = document.getElementById('avatar-icon'); // アバターアイコン表示要素を取得する
+    let isHotSpringMode = false; // 現在温泉モードかどうかのフラグ
+
+    modeToggleBtn.addEventListener('click', () => { // ボタンがクリックされたときの処理
+      isHotSpringMode = !isHotSpringMode; // モードを反転する
+
+      if (isHotSpringMode) {
+        // ♨️ 温泉モード（リラックス）へ切り替え
+        document.documentElement.setAttribute('data-theme', 'retro'); // 温かみのあるレトロ/温泉風テーマに変更する
+        document.body.style.backgroundColor = '#fef3c7'; // 後ろの背景色を温かみのある温泉カラー（琥珀・オレンジ系）にする
+        learningBadge.textContent = '♨️ 温泉と回復'; // バッジを温泉に変更する
+        learningBadge.className = 'badge badge-secondary badge-lg mb-2'; // バッジの色を変更する
+        learningQuote.textContent = '「限界のあとは、極上の湯船が待っている」'; // 名言を温泉仕様に変更する
+        learningDesc.textContent = 'ストイックに追い込んだ後は、ゆっくり温泉に浸かって心と体をリセット！最高の休息があってこそ、次の挑戦に全力で向かえます。'; // 説明文を変更する
+        avatarIcon.textContent = '♨️'; // アイコンを温泉マークに変更する
+        modeToggleBtn.textContent = '💪 筋トレモードに戻す'; // ボタン表示を変更する
+        modeToggleBtn.className = 'btn btn-outline btn-secondary btn-sm'; // ボタン色を変更する
+      } else {
+        // 💪 筋トレモード（ストイック）へ切り替え
+        document.documentElement.setAttribute('data-theme', 'emerald'); // 元気なエメラルドテーマに戻す
+        document.body.style.backgroundColor = ''; // 後ろの背景色を元の爽やかな色に戻す
+        learningBadge.textContent = '筋トレ'; // バッジを筋トレに戻す
+        learningBadge.className = 'badge badge-outline badge-lg mb-2'; // バッジの色を元に戻す
+        learningQuote.textContent = '「筋トレはきつくなってきてからが始まり」'; // 名言を元に戻す
+        learningDesc.textContent = '限界を感じてからの最後の踏ん張りが成長につながると信じて、日々ストイックにトレーニングを頑張っています！'; // 説明文を元に戻す
+        avatarIcon.textContent = 'ゆ'; // アイコンを名前に戻す
+        modeToggleBtn.textContent = '♨️ 実は…温泉モードに切り替える'; // ボタン表示を変更する
+        modeToggleBtn.className = 'btn btn-outline btn-primary btn-sm'; // ボタン色を元に戻す
+      }
+    });
   </script>
 </body>
 </html>
